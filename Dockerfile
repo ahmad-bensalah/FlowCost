@@ -6,6 +6,8 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --extra dashboard --no-install-project
 COPY src ./src
 COPY dashboard ./dashboard
+COPY .streamlit ./.streamlit
+COPY assets/flowcost-logo.svg assets/flowcost-wordmark.svg ./assets/
 COPY dbt ./dbt
 COPY config.toml config.ci.toml ./
 RUN uv sync --frozen --no-dev --extra dashboard

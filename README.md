@@ -390,17 +390,21 @@ curl -s localhost:8000/sites/estimate -H 'content-type: application/json' \
 
 ## Screenshots
 
+The dashboard has a sidebar with one page per question, in two groups:
+Forecast (site forecast, new site, unit cost) and Cost control (anomalies,
+PR cost check, savings, tags).
+
 <table>
   <tr>
+    <td width="50%" valign="top">
+      <b>Overview</b><br>
+      Monthly cost by site kind, the 12-month forecast, sites and tag coverage.<br><br>
+      <img src="assets/screenshots/overview.png" alt="Overview page: KPI cards, monthly cost bars with a dashed 12-month forecast, the site table and tag coverage bars">
+    </td>
     <td width="50%" valign="top">
       <b>Site forecast</b><br>
       Allocated daily cost, the 90-day forecast with its band, anomaly days.<br><br>
       <img src="assets/screenshots/forecast.png" alt="Daily cost of apt-01 with a 90-day forecast and the api-polling incident in red">
-    </td>
-    <td width="50%" valign="top">
-      <b>Anomalies</b><br>
-      Both detectors' scores and each incident with its cause.<br><br>
-      <img src="assets/screenshots/anomalies.png" alt="Driver detector 4 of 4 true, seasonal naive 4 of 23, and the four incidents">
     </td>
   </tr>
   <tr>
@@ -410,9 +414,21 @@ curl -s localhost:8000/sites/estimate -H 'content-type: application/json' \
       <img src="assets/screenshots/new-site.png" alt="Estimate form for an airport with 150 sensors and its monthly cost band">
     </td>
     <td valign="top">
+      <b>PR cost check</b><br>
+      The example apt-07 change, month by month with growth, against the limit.<br><br>
+      <img src="assets/screenshots/pr-cost.png" alt="PR cost page: $2,298.82 a month, $31,258.90 over 12 months with growth, above the $25,000 limit">
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <b>Anomalies</b><br>
+      Both detectors' scores and each incident with its cause.<br><br>
+      <img src="assets/screenshots/anomalies.png" alt="Driver detector 4 of 4 true, seasonal naive 4 of 23, and the four incidents">
+    </td>
+    <td valign="top">
       <b>Savings</b><br>
       Savings Plan, right-sizing, idle resources and S3 lifecycle.<br><br>
-      <img src="assets/screenshots/savings.png" alt="Savings table with the monthly saving per item">
+      <img src="assets/screenshots/savings.png" alt="Savings by kind and the table of items with the monthly saving of each">
     </td>
   </tr>
 </table>
