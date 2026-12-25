@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/AWS-CUR%202.0%20%2F%20FOCUS-FF9900?logo=amazonwebservices&logoColor=white" alt="AWS CUR 2.0 and FOCUS">
   <img src="https://img.shields.io/badge/dbt-DuckDB-FF694B?logo=dbt&logoColor=white" alt="dbt on DuckDB">
   <img src="https://img.shields.io/badge/OpenTofu-PR%20cost%20check-FFDA18?logo=opentofu&logoColor=black" alt="OpenTofu PR cost check">
+  <a href="https://github.com/ahmad-bensalah/FlowCost/pkgs/container/flowcost"><img src="https://img.shields.io/badge/image-ghcr.io-2496ED?logo=docker&logoColor=white" alt="Docker image on ghcr.io"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
 </p>
 
@@ -461,6 +462,16 @@ make up
 | Dashboard (Docker) | http://127.0.0.1:8530 |
 
 `make down` stops them.
+
+The same image is published to GitHub Container Registry on every push to
+`main` ([`docker.yml`](.github/workflows/docker.yml)). It holds the code
+only, so mount the `data/` and `reports/` that `make demo` wrote:
+
+```bash
+docker pull ghcr.io/ahmad-bensalah/flowcost:latest
+docker run --rm -p 127.0.0.1:8030:8000 -v "$PWD/data:/app/data:ro" -v "$PWD/reports:/app/reports:ro" ghcr.io/ahmad-bensalah/flowcost:latest flowcost serve --port 8000
+docker run --rm -p 127.0.0.1:8530:8501 -v "$PWD/data:/app/data:ro" -v "$PWD/reports:/app/reports:ro" ghcr.io/ahmad-bensalah/flowcost:latest streamlit run dashboard/app.py --server.headless true --server.port 8501
+```
 
 <details>
 <summary>Point it at a real CUR 2.0 export</summary>
