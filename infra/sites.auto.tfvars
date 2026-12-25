@@ -12,6 +12,7 @@ sites = {
   "stn-04" = { kind = "station", customer = "cust-f", sensors = 180 }
   "stn-05" = { kind = "station", customer = "cust-f", sensors = 60 }
   "stn-06" = { kind = "station", customer = "cust-g", sensors = 110 }
+  "apt-07" = { kind = "airport", customer = "cust-c", sensors = 150 }
 }
 
-eks_nodes = 92
+eks_nodes = 99
