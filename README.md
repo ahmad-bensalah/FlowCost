@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/flowcost-logo.svg" alt="FlowCost logo: on a navy tile, a cost line climbs through three people seen from above and continues as a dashed orange forecast inside a band" width="168">
+  <img src="assets/flowcost-logo.svg" alt="FlowCost logo: on an AWS-navy tile with an orange smile arrow behind, three coin stacks grow under three people and a rising cost line that ends in a dashed forecast arrow" width="168">
 </p>
 
 <h1 align="center">FlowCost</h1>

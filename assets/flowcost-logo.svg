@@ -1,30 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="flowcost-title flowcost-desc">
-  <title id="flowcost-title">FlowCost</title>
-  <desc id="flowcost-desc">On a deep navy tile, a solid cost line climbs through three people seen from above, then continues as a dashed orange forecast inside a lighter band.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="t d">
+  <title id="t">FlowCost logo</title>
+  <desc id="d">On a dark AWS-navy tile with a large orange smile arrow behind, three stacks of gold coins grow from left to right, each with a person on top, under a rising cost line that continues as a dashed forecast arrow.</desc>
   <defs>
-    <linearGradient id="flowcost-tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2F4C70"/>
-      <stop offset="1" stop-color="#16243A"/>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B4D63"/>
+      <stop offset="0.5" stop-color="#232F3E"/>
+      <stop offset="1" stop-color="#11171F"/>
+    </linearGradient>
+    <linearGradient id="smile" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF9900" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FF9900" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="0.5" stop-color="#FFC83D"/>
+      <stop offset="1" stop-color="#D97706"/>
     </linearGradient>
   </defs>
+  <rect width="96" height="96" rx="22" fill="url(#g)"/>
 
-  <!-- navy tile -->
-  <rect x="2" y="2" width="92" height="92" rx="22" fill="url(#flowcost-tile)"/>
+  <!-- the smile arrow, large and faint behind everything -->
+  <path d="M4 40 Q44 104 82 50" fill="none" stroke="url(#smile)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M70 42 L93 38 L86 62 Z" fill="#FF9900" fill-opacity="0.55"/>
 
-  <!-- forecast band, widening into the future -->
-  <path d="M54 44 L80 22 L80 46 L54 54 Z" fill="#F29B38" fill-opacity="0.28"/>
+  <!-- coin stacks: cost grows with the people tracked -->
+  <path d="M15 80 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <path d="M15 75 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <ellipse cx="24" cy="72" rx="9" ry="3" fill="#FFE08A" stroke="#9A5B00" stroke-width="1"/>
+  <path d="M39 80 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <path d="M39 75 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <path d="M39 70 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <ellipse cx="48" cy="67" rx="9" ry="3" fill="#FFE08A" stroke="#9A5B00" stroke-width="1"/>
+  <path d="M63 80 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <path d="M63 75 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <path d="M63 70 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <path d="M63 65 v-3 a9 3 0 0 1 18 0 v3 a9 3 0 0 1 -18 0 Z" fill="url(#coin)" stroke="#9A5B00" stroke-width="1"/>
+  <ellipse cx="72" cy="62" rx="9" ry="3" fill="#FFE08A" stroke="#9A5B00" stroke-width="1"/>
 
-  <!-- history: cost follows the people counted -->
-  <path d="M16 70 L30 60 L42 62 L54 49" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- a person on each stack -->
+  <g fill="#7CC4E8">
+    <circle cx="24" cy="60" r="3.6"/>
+    <path d="M18 70 a6 6 0 0 1 12 0 Z"/>
+    <circle cx="48" cy="55" r="3.6"/>
+    <path d="M42 65 a6 6 0 0 1 12 0 Z"/>
+    <circle cx="72" cy="50" r="3.6"/>
+    <path d="M66 60 a6 6 0 0 1 12 0 Z"/>
+  </g>
 
-  <!-- forecast: dashed, orange -->
-  <path d="M54 49 L80 34" fill="none" stroke="#F29B38" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/>
-
-  <!-- three people, seen from above by the sensors -->
-  <circle cx="30" cy="60" r="5.5" fill="#7CC4E8"/>
-  <circle cx="42" cy="62" r="5.5" fill="#7CC4E8"/>
-  <circle cx="54" cy="49" r="5.5" fill="#F29B38"/>
-
-  <!-- floor line -->
-  <path d="M16 80 H80" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- cost line, then the dashed forecast -->
+  <path d="M10 46 L24 40 L40 41 L56 28" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 28 L73 15" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <path d="M68 10 L84 7 L79 22 Z" fill="#FF9900" stroke="#FF9900" stroke-width="2" stroke-linejoin="round"/>
 </svg>
