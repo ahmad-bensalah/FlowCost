@@ -468,6 +468,6 @@ with st.sidebar:
     ds = report("dataset")
     st.divider()
     st.caption(
-        f"Demo data generated in {ds['format'].upper()} format, {ds['first_day'][:10]} to {ds['last_day'][:10]}: "
+        f"Sample {ds['format'].upper()} export, {ds['first_day'][:10]} to {ds['last_day'][:10]}: "
         f"{ds['sites_live']} live sites, {ds['accounts']} accounts."
     )

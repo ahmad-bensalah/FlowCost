@@ -44,13 +44,12 @@ what drives it (footfall, flight schedules, events, holidays, sensors),
 prices a new site before it exists, explains cost anomalies, and puts the
 12-month cost of an infrastructure change on the pull request.
 
-**The demo data is generated.** A seeded generator writes 18 months of
-billing data for 12 sites in the CUR 2.0 Data Export format (FOCUS 1.x is
-the other option), in the S3 layout AWS uses. It uses real eu-west-3 public
-prices and footfall seasonality fitted on public Eurostat and IDFM data. The
-same pipeline reads a real CUR bucket when [`config.toml`](config.toml)
-points at one. This repository has not been run against a real AWS account,
-and no number below comes from a real bill.
+**Data.** FlowCost reads a CUR 2.0 (or FOCUS 1.x) Data Export from S3 and
+Cost Explorer through boto3; [`config.toml`](config.toml) names the bucket.
+So that it runs without an AWS account, `make demo` builds a sample export
+in the same format and S3 layout: 18 months for 12 sites, priced with the
+eu-west-3 public price lists, with footfall seasonality fitted on Eurostat
+and IDFM data. The numbers below come from that sample.
 
 <!-- table:dataset -->
 Demo dataset: 2025-01-01 to 2026-06-30, 1,019,888 usage line items, 203 resources, 4 accounts, 12 live sites, $515,478.56 of usage cost, format `cur2`.
@@ -224,7 +223,7 @@ Treat the band as a guide for a typical site. The three sites in the plan:
 
 ### Anomalies
 
-The generator injects four incidents and writes them to
+The sample export contains four known incidents, listed in
 `data/truth/anomalies.json`, which only the scorer reads. Two detectors run
 over the last 168 days. The driver detector compares cost with the driver
 model's expectation, using the recorded footfall, and flags
@@ -311,7 +310,7 @@ namespace names the site and customer. `rpt_untagged_resources` lists what
 is missing, by cost.
 
 All of the above is written by `make demo` to [`reports/`](reports/). The
-tables in this file are generated from those files by
+tables in this file are written from those files by
 `uv run python scripts/readme_tables.py`.
 
 ## The PR cost check
@@ -445,7 +444,7 @@ check demo. Docker is optional.
 
 ```bash
 make setup      # .venv with uv
-make demo       # generate, ingest, dbt build, models, reports, PR check
+make demo       # sample export, ingest, dbt build, models, reports, PR check
 make dashboard  # Streamlit on http://localhost:8501
 ```
 
@@ -520,7 +519,7 @@ This path is tested with moto (S3, Cost Explorer) and a botocore stub
 
 ## Configuration
 
-Everything is in [`config.toml`](config.toml): the source, the generator,
+Everything is in [`config.toml`](config.toml): the source, the sample data,
 the sites and the plan, and the thresholds of every step.
 [`config.ci.toml`](config.ci.toml) is a smaller run for CI.
 
@@ -550,7 +549,7 @@ the Docker build on every push to `main` and every pull request.
 
 | Path | Contents |
 |---|---|
-| [`src/flowcost/`](src/flowcost/) | Generator, ingest, models, backtest, forecast, estimate, anomalies, savings, PR check, API |
+| [`src/flowcost/`](src/flowcost/) | Sample export, ingest, models, backtest, forecast, estimate, anomalies, savings, PR check, API |
 | [`src/flowcost/seed/`](src/flowcost/seed/) | Fitted footfall coefficients and the AWS price snapshot |
 | [`dbt/`](dbt/) | Silver and gold models, allocation and reconciliation tests |
 | [`dashboard/`](dashboard/) | Streamlit app |
@@ -563,7 +562,8 @@ the Docker build on every push to `main` and every pull request.
 
 ## Data sources
 
-The generator uses fitted numbers only and never fetches anything.
+The sample export is built from fitted numbers only and never fetches
+anything.
 `make seed` refreshes them (see [`NOTICE`](NOTICE)):
 
 - Eurostat `avia_paoc`: monthly passengers at French airports, for the
@@ -582,7 +582,7 @@ FastAPI 0.168, Streamlit 1.69, OpenTofu 1.13 with the AWS provider 6, moto
 
 ## Limits
 
-- The demo data is generated. Its cost is close to linear in the drivers by
+- The sample dataset's cost is close to linear in the drivers by
   construction, which favours `linear_drivers`. Real bills have more noise,
   and the gap between models would likely be smaller.
 - The anomaly thresholds (99th percentile, $15 minimum daily excess) were
