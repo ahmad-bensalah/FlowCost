@@ -22,8 +22,8 @@
     <rect class="panel" x="0" y="0" width="280" height="300" rx="6"/>
     <g filter="url(#sketch)">
       <!-- laptop with the diff -->
-      <path class="ink" d="M112 40 L264 34 L268 150 L116 156 Z"/>
-      <path class="ink" d="M102 162 L278 154 L288 176 L98 184 Z"/>
+      <path class="ink" d="M112 40 L258 35 L262 150 L116 156 Z"/>
+      <path class="ink" d="M102 162 L262 155 L268 176 L98 184 Z"/>
       <!-- Sami, relaxed, one hand up -->
       <circle class="ink" cx="56" cy="100" r="16"/>
       <path class="ink" d="M49 104 Q56 110 63 104"/>
