@@ -1,0 +1,87 @@
+{
+  "horizon_days": 28,
+  "origins": [
+    "2026-01-13",
+    "2026-02-10",
+    "2026-03-10",
+    "2026-04-07",
+    "2026-05-05",
+    "2026-06-02"
+  ],
+  "sites_per_origin": {
+    "2026-01-13": 11,
+    "2026-02-10": 11,
+    "2026-03-10": 11,
+    "2026-04-07": 12,
+    "2026-05-05": 12,
+    "2026-06-02": 12
+  },
+  "series_windows": 69,
+  "best_model": "linear_drivers",
+  "seconds": {
+    "seasonal_naive": 0.1,
+    "autoets": 15.8,
+    "autoarima": 157.0,
+    "lgbm_lags": 4.5,
+    "lgbm_drivers": 8.4,
+    "linear_drivers": 0.3
+  },
+  "results": [
+    {
+      "model": "linear_drivers",
+      "footfall": "actual",
+      "mape": 0.0165,
+      "smape": 0.0182,
+      "period_error": 0.0182
+    },
+    {
+      "model": "lgbm_drivers",
+      "footfall": "actual",
+      "mape": 0.021,
+      "smape": 0.0222,
+      "period_error": 0.0179
+    },
+    {
+      "model": "linear_drivers",
+      "footfall": "planned",
+      "mape": 0.0271,
+      "smape": 0.0287,
+      "period_error": 0.0185
+    },
+    {
+      "model": "lgbm_drivers",
+      "footfall": "planned",
+      "mape": 0.0303,
+      "smape": 0.0315,
+      "period_error": 0.0192
+    },
+    {
+      "model": "autoets",
+      "footfall": "planned",
+      "mape": 0.0338,
+      "smape": 0.0351,
+      "period_error": 0.0232
+    },
+    {
+      "model": "seasonal_naive",
+      "footfall": "planned",
+      "mape": 0.0388,
+      "smape": 0.0405,
+      "period_error": 0.0186
+    },
+    {
+      "model": "autoarima",
+      "footfall": "planned",
+      "mape": 0.0456,
+      "smape": 0.0453,
+      "period_error": 0.0349
+    },
+    {
+      "model": "lgbm_lags",
+      "footfall": "planned",
+      "mape": 0.0461,
+      "smape": 0.0461,
+      "period_error": 0.0335
+    }
+  ]
+}

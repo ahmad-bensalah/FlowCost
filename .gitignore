@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+data/
+data-ci/
+reports-ci/
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+infra/**/.terraform/
+infra/**/*.tfstate*
+infra/**/plan.out

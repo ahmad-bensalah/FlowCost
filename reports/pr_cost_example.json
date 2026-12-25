@@ -1,0 +1,162 @@
+{
+  "monthly_today": 2298.82,
+  "months": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11",
+    "2026-12",
+    "2027-01",
+    "2027-02",
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06"
+  ],
+  "by_month": [
+    2294.81,
+    2289.25,
+    2353.38,
+    2483.26,
+    2591.55,
+    2640.28,
+    2639.63,
+    2643.0,
+    2757.79,
+    2849.75,
+    2855.81,
+    2860.39
+  ],
+  "added_12m": 31258.9,
+  "flat_12m": 27585.84,
+  "limit_12m": 25000.0,
+  "over_limit": true,
+  "approved": false,
+  "missing_tags": [],
+  "resources": [
+    {
+      "address": "aws_eks_node_group.perception",
+      "type": "aws_eks_node_group",
+      "actions": [
+        "update"
+      ],
+      "monthly": 2064.44,
+      "basis": "change: $27,132.64 -> $29,197.08 per month",
+      "scaling": "per_sensor",
+      "months": [
+        2064.44,
+        2064.44,
+        2121.01,
+        2246.94,
+        2360.48,
+        2405.9,
+        2410.03,
+        2410.03,
+        2520.89,
+        2604.29,
+        2611.72,
+        2611.72
+      ]
+    },
+    {
+      "address": "module.site[\"apt-07\"].aws_cloudwatch_log_group.tracking",
+      "type": "aws_cloudwatch_log_group",
+      "actions": [
+        "create"
+      ],
+      "monthly": 30.21,
+      "basis": "median AmazonCloudWatch per site (36 site-months)",
+      "scaling": "footfall",
+      "months": [
+        28.33,
+        25.73,
+        29.27,
+        31.12,
+        28.66,
+        30.21,
+        27.97,
+        29.55,
+        31.39,
+        35.4,
+        34.76,
+        36.9
+      ]
+    },
+    {
+      "address": "module.site[\"apt-07\"].aws_kinesis_stream.points",
+      "type": "aws_kinesis_stream",
+      "actions": [
+        "create"
+      ],
+      "monthly": 169.87,
+      "basis": "13 shards x 730 h (PUT units not counted)",
+      "scaling": "fixed",
+      "months": [
+        169.87,
+        169.87,
+        169.87,
+        169.87,
+        169.87,
+        169.87,
+        169.87,
+        169.87,
+        169.87,
+        169.87,
+        169.87,
+        169.87
+      ]
+    },
+    {
+      "address": "module.site[\"apt-07\"].aws_s3_bucket.tracks",
+      "type": "aws_s3_bucket",
+      "actions": [
+        "create"
+      ],
+      "monthly": 34.3,
+      "basis": "median AmazonS3 per site (36 site-months)",
+      "scaling": "footfall",
+      "months": [
+        32.17,
+        29.21,
+        33.23,
+        35.33,
+        32.54,
+        34.3,
+        31.76,
+        33.55,
+        35.64,
+        40.19,
+        39.46,
+        41.9
+      ]
+    },
+    {
+      "address": "module.site[\"apt-07\"].aws_s3_bucket_lifecycle_configuration.tracks[0]",
+      "type": "aws_s3_bucket_lifecycle_configuration",
+      "actions": [
+        "create"
+      ],
+      "monthly": 0.0,
+      "basis": "no direct charge",
+      "scaling": "fixed",
+      "months": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "growth_model": "linear_drivers",
+  "history_end": "2026-06-30",
+  "ok": false
+}

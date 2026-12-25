@@ -1,0 +1,11 @@
+{
+  "first_day": "2025-01-01 00:00:00",
+  "last_day": "2026-06-30 00:00:00",
+  "usage_line_items": 1019888,
+  "resources": 203,
+  "usage_cost_usd": 515478.56,
+  "accounts": 4,
+  "sites_live": 12,
+  "sites_planned": 3,
+  "format": "cur2"
+}

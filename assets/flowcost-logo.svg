@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="flowcost-title flowcost-desc">
+  <title id="flowcost-title">FlowCost</title>
+  <desc id="flowcost-desc">On a deep navy tile, a solid cost line climbs through three people seen from above, then continues as a dashed orange forecast inside a lighter band.</desc>
+  <defs>
+    <linearGradient id="flowcost-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2F4C70"/>
+      <stop offset="1" stop-color="#16243A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- navy tile -->
+  <rect x="2" y="2" width="92" height="92" rx="22" fill="url(#flowcost-tile)"/>
+
+  <!-- forecast band, widening into the future -->
+  <path d="M54 44 L80 22 L80 46 L54 54 Z" fill="#F29B38" fill-opacity="0.28"/>
+
+  <!-- history: cost follows the people counted -->
+  <path d="M16 70 L30 60 L42 62 L54 49" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- forecast: dashed, orange -->
+  <path d="M54 49 L80 34" fill="none" stroke="#F29B38" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/>
+
+  <!-- three people, seen from above by the sensors -->
+  <circle cx="30" cy="60" r="5.5" fill="#7CC4E8"/>
+  <circle cx="42" cy="62" r="5.5" fill="#7CC4E8"/>
+  <circle cx="54" cy="49" r="5.5" fill="#F29B38"/>
+
+  <!-- floor line -->
+  <path d="M16 80 H80" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

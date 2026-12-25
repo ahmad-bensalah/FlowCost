@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">A pull request scenario with FlowCost</title>
+  <desc id="desc">Three panels. 1: Sami, a platform engineer, opens an OpenTofu pull request that adds the airport site apt-07 and seven cluster nodes. It looks like one more site. 2: FlowCost comments on the pull request: the change adds $2,298.82 a month at today's prices, and $31,258.90 over the next 12 months once forecast site growth is applied, above the $25,000 limit, so the check fails. 3: Sami and the FinOps lead agree the budget before apt-07 goes live on 7 September, add the cost-approved label, and the check turns green.</desc>
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.2"/>
+    </filter>
+    <style>
+      .ink { fill: none; stroke: #1F2937; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .thin { fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .panel { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 2.5; }
+      .cap { font-family: 'Kalam', 'Comic Sans MS', sans-serif; font-size: 15.5px; fill: #1F2937; }
+      .capb { font-family: 'Kalam', 'Comic Sans MS', sans-serif; font-size: 15.5px; font-weight: 700; fill: #E07B1F; }
+      .mono { font-family: 'Kalam', 'Comic Sans MS', sans-serif; font-size: 13.5px; fill: #1F2937; }
+      .monob { font-family: 'Kalam', 'Comic Sans MS', sans-serif; font-size: 13.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- ===================== Panel 1: a small-looking PR ===================== -->
+  <g transform="translate(15 18) rotate(-1.2 140 150)">
+    <rect class="panel" x="0" y="0" width="280" height="300" rx="6"/>
+    <g filter="url(#sketch)">
+      <!-- laptop with the diff -->
+      <path class="ink" d="M112 40 L264 34 L268 150 L116 156 Z"/>
+      <path class="ink" d="M102 162 L278 154 L288 176 L98 184 Z"/>
+      <!-- Sami, relaxed, one hand up -->
+      <circle class="ink" cx="56" cy="100" r="16"/>
+      <path class="ink" d="M49 104 Q56 110 63 104"/>
+      <path class="ink" d="M56 116 V182"/>
+      <path class="ink" d="M56 182 L42 236 M56 182 L70 236"/>
+      <path class="ink" d="M56 134 L84 150 L104 166"/>
+      <path class="ink" d="M56 134 L30 116 L28 92"/>
+    </g>
+    <text x="126" y="60" class="monob">infra / sites</text>
+    <rect x="124" y="72" width="134" height="20" fill="#DCFCE7"/>
+    <text x="128" y="87" class="mono" style="fill:#15803D">+ "apt-07" = {...}</text>
+    <rect x="124" y="96" width="134" height="20" fill="#FEE2E2"/>
+    <text x="128" y="111" class="mono" style="fill:#B91C1C">- eks_nodes = 92</text>
+    <rect x="124" y="120" width="134" height="20" fill="#DCFCE7"/>
+    <text x="128" y="135" class="mono" style="fill:#15803D">+ eks_nodes = 99</text>
+    <text x="20" y="262" class="cap">Sami opens an OpenTofu PR for</text>
+    <text x="20" y="282" class="cap">site apt-07. <tspan class="capb">Just one more airport.</tspan></text>
+  </g>
+
+  <!-- ===================== Panel 2: FlowCost comments ===================== -->
+  <g transform="translate(310 14) rotate(0.8 140 150)">
+    <rect class="panel" x="0" y="0" width="280" height="300" rx="6"/>
+    <g filter="url(#sketch)">
+      <!-- PR comment card -->
+      <rect class="ink" x="20" y="22" width="240" height="196" rx="8"/>
+      <circle cx="40" cy="42" r="9" fill="#2F4C70"/>
+      <line class="thin" x1="20" y1="60" x2="260" y2="60"/>
+      <!-- growth curve -->
+      <path d="M150 200 Q190 196 214 180 T250 150" fill="none" stroke="#E07B1F" stroke-width="3" stroke-linecap="round"/>
+      <path d="M150 200 H250" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+    </g>
+    <text x="56" y="47" class="monob">FlowCost bot</text>
+    <text x="32" y="84" class="mono">today:</text>
+    <text x="104" y="84" class="monob">+$2,298.82 / month</text>
+    <text x="32" y="108" class="mono">flat, 12 months:</text>
+    <text x="146" y="108" class="mono">$27,585.84</text>
+    <text x="32" y="132" class="mono">with growth:</text>
+    <text x="128" y="132" class="monob" style="fill:#E07B1F">$31,258.90</text>
+    <text x="32" y="156" class="mono">limit: $25,000</text>
+    <text x="32" y="186" class="monob" style="fill:#B91C1C">check: failed</text>
+    <text x="20" y="262" class="cap">FlowCost prices the plan and</text>
+    <text x="20" y="282" class="cap">applies <tspan class="capb">12 months of site growth</tspan>.</text>
+  </g>
+
+  <!-- ===================== Panel 3: budget agreed ===================== -->
+  <g transform="translate(605 18) rotate(-0.8 140 150)">
+    <rect class="panel" x="0" y="0" width="280" height="300" rx="6"/>
+    <g filter="url(#sketch)">
+      <!-- Sami -->
+      <circle class="ink" cx="52" cy="104" r="16"/>
+      <path class="ink" d="M44 102 Q52 112 60 102"/>
+      <path class="ink" d="M52 120 V186"/>
+      <path class="ink" d="M52 186 L38 240 M52 186 L66 240"/>
+      <path class="ink" d="M52 138 L86 128"/>
+      <path class="ink" d="M52 138 L30 160"/>
+      <!-- FinOps lead, shaking hands -->
+      <circle class="ink" cx="132" cy="104" r="16"/>
+      <path class="ink" d="M124 102 Q132 112 140 102"/>
+      <path class="ink" d="M132 120 V186"/>
+      <path class="ink" d="M132 186 L118 240 M132 186 L146 240"/>
+      <path class="ink" d="M132 138 L98 128"/>
+      <path class="ink" d="M132 138 L154 160"/>
+      <!-- label tag and green check -->
+      <path class="ink" d="M168 50 L258 50 L272 66 L258 82 L168 82 Z"/>
+      <circle cx="222" cy="134" r="22" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
+      <path d="M211 134 L219 142 L234 126" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="176" y="71" class="mono">cost-approved</text>
+    <text x="20" y="262" class="cap">Budget agreed before apt-07 goes</text>
+    <text x="20" y="282" class="cap">live on 7 Sep. <tspan class="capb">The check passes.</tspan></text>
+  </g>
+</svg>

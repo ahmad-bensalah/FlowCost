@@ -1,0 +1,14 @@
+FlowCost includes coefficients fitted on third-party open data (src/flowcost/seed/footfall_profile.json):
+
+- Eurostat, "Air passenger transport by type of schedule, transport coverage and country"
+  (avia_paoc), France, monthly passengers carried. Reuse authorised with acknowledgement of the
+  source. https://ec.europa.eu/eurostat
+- Ile-de-France Mobilites, "Validations sur le reseau ferre : nombre de validations par jour"
+  (2025-07 to 2026-06), daily totals over all stations. Open Database License (ODbL).
+  https://data.iledefrance-mobilites.fr
+
+Only aggregate indices derived from these datasets are stored (monthly, weekday and holiday
+factors); no raw records are redistributed.
+
+Prices in src/flowcost/seed/aws_prices_eu-west-3.json come from the public AWS Price List
+(bulk API and pricing calculator files) for eu-west-3, fetched on the date recorded in the file.

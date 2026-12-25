@@ -1,0 +1,200 @@
+# CI settings: the same dataset as config.toml, a shorter backtest. Results go to reports-ci/.
+
+[paths]
+data = "data-ci"          # export/ (local copy of the S3 layout), bronze/, warehouse.duckdb
+reports = "reports-ci"    # every JSON and Markdown result the README quotes
+
+[source]
+# "generated": the seeded generator writes a CUR 2.0 Data Export, in the S3 layout, under data/export/.
+# "s3":        a real CUR 2.0 (or FOCUS 1.x) Data Export, read from the bucket below with boto3.
+kind = "generated"
+format = "cur2"                  # "cur2" or "focus"
+bucket = ""                      # FLOWCOST_CUR_BUCKET when empty
+prefix = "cur"                   # S3 path prefix of the export
+export_name = "flowcost-cur2"
+cost_explorer = false            # also pull Cost Explorer daily totals, to reconcile against the CUR
+
+[generator]
+seed = 7
+start = "2025-01-01"
+end = "2026-06-30"               # 18 months, inclusive
+region = "eu-west-3"
+airport_weekday_index = [1.04, 0.92, 0.93, 1.01, 1.10, 0.98, 1.02]   # Mon..Sun, set here, not fitted
+seats_per_flight = 165
+load_factor = 0.84
+events_per_station = 4           # published event days (fairs, concerts), footfall x1.5 to x2.0
+
+# Customer sites. sensors = LiDAR sensors installed; yearly_people = people per year through the
+# tracked area; go_live = first day the site sends data. Generic ids on purpose.
+[[sites]]
+id = "apt-01"
+kind = "airport"
+customer = "cust-a"
+sensors = 420
+yearly_people = 38000000
+go_live = "2025-01-01"
+lifecycle = true
+
+[[sites]]
+id = "apt-02"
+kind = "airport"
+customer = "cust-a"
+sensors = 160
+yearly_people = 9500000
+go_live = "2025-01-01"
+lifecycle = true
+
+[[sites]]
+id = "apt-03"
+kind = "airport"
+customer = "cust-b"
+sensors = 240
+yearly_people = 21000000
+go_live = "2025-01-01"
+lifecycle = false
+
+[[sites]]
+id = "apt-04"
+kind = "airport"
+customer = "cust-c"
+sensors = 90
+yearly_people = 4200000
+go_live = "2025-01-01"
+lifecycle = true
+
+[[sites]]
+id = "apt-05"
+kind = "airport"
+customer = "cust-d"
+sensors = 300
+yearly_people = 27000000
+go_live = "2025-05-12"
+lifecycle = true
+
+[[sites]]
+id = "apt-06"
+kind = "airport"
+customer = "cust-b"
+sensors = 120
+yearly_people = 6800000
+go_live = "2025-10-06"
+lifecycle = false
+
+[[sites]]
+id = "stn-01"
+kind = "station"
+customer = "cust-e"
+sensors = 260
+yearly_people = 52000000
+go_live = "2025-01-01"
+lifecycle = true
+
+[[sites]]
+id = "stn-02"
+kind = "station"
+customer = "cust-e"
+sensors = 140
+yearly_people = 24000000
+go_live = "2025-01-01"
+lifecycle = true
+
+[[sites]]
+id = "stn-03"
+kind = "station"
+customer = "cust-e"
+sensors = 70
+yearly_people = 8000000
+go_live = "2025-01-01"
+lifecycle = false
+
+[[sites]]
+id = "stn-04"
+kind = "station"
+customer = "cust-f"
+sensors = 180
+yearly_people = 31000000
+go_live = "2025-01-01"
+lifecycle = true
+
+[[sites]]
+id = "stn-05"
+kind = "station"
+customer = "cust-f"
+sensors = 60
+yearly_people = 5500000
+go_live = "2025-03-03"
+lifecycle = true
+
+[[sites]]
+id = "stn-06"
+kind = "station"
+customer = "cust-g"
+sensors = 110
+yearly_people = 14000000
+go_live = "2026-02-02"
+lifecycle = true
+
+# Signed sites and sensor expansions after the end of the history. They drive the 12-month growth
+# factor of the PR cost check and the forward forecast.
+[[plan]]
+site = "apt-07"
+kind = "airport"
+customer = "cust-c"
+sensors = 150
+yearly_people = 11000000
+go_live = "2026-09-07"
+
+[[plan]]
+site = "stn-07"
+kind = "station"
+customer = "cust-g"
+sensors = 90
+yearly_people = 12000000
+go_live = "2026-11-02"
+
+[[plan]]
+site = "apt-08"
+kind = "airport"
+customer = "cust-h"
+sensors = 210
+yearly_people = 17000000
+go_live = "2027-03-01"
+
+[[plan]]
+site = "apt-01"            # expansion: new terminal, more sensors from this date
+sensors_added = 120
+go_live = "2026-10-05"
+
+[backtest]
+horizon = 28           # days forecast at each origin
+origins = 2
+step = 28              # days between origins
+min_train = 180        # days of history before the first origin
+models = ["seasonal_naive", "autoets", "lgbm_lags", "lgbm_drivers", "linear_drivers"]
+
+[forecast]
+horizon = 90           # days, per site, then split per environment and team
+model = "linear_drivers"  # global driver model: also forecasts the signed sites of the plan
+
+[estimate]
+quantiles = [0.1, 0.5, 0.9]
+min_months_live = 2    # a site-month counts once the site has been live this many full months
+
+[anomaly]
+window = 168           # days scanned at the end of the history
+refit_every = 28       # days between refits of the expected-cost model
+calib_days = 56        # last days of each training set used to calibrate the band
+quantile = 0.99        # upper band = expected x (1 + this quantile of relative residuals)
+min_excess = 15.0      # USD per day (~$450/month); smaller excesses are not alerts
+match_window = 3       # a detection within this many days of an injected start counts as found
+
+[savings]
+idle_cpu_pct = 3.0       # dev/staging instance with p95 CPU below this for 14 days = idle
+rightsize_cpu_pct = 20.0 # p95 CPU below this = one size down
+sp_coverage = 0.8        # commit to this share of the lowest daily On-Demand compute spend
+ia_after_days = 30       # data older than this moves to Standard-IA
+gir_after_days = 90      # and to Glacier Instant Retrieval after this
+
+[ci]
+max_added_12m_usd = 25000.0   # a PR that adds more than this over 12 months needs the cost-approved label
+required_tags = ["site", "customer", "environment", "team"]

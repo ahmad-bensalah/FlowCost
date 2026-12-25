@@ -1,0 +1,199 @@
+{
+  "currency": "USD",
+  "fetched": "2026-12-25",
+  "on_demand": {
+    "AWSDataTransfer": {
+      "EUW3-DataTransfer-Out-Bytes": {
+        "description": "$0.090 per GB - first 10 TB / month data transfer out beyond the global free tier",
+        "publication_date": "2026-12-16T20:12:15Z",
+        "rate": 0.09,
+        "unit": "GB"
+      }
+    },
+    "AmazonCloudWatch": {
+      "EUW3-DataProcessing-Bytes": {
+        "description": "$0.5985 per GB custom log data ingested in Standard log class - EU (Paris)",
+        "publication_date": "2026-12-17T17:17:58Z",
+        "rate": 0.5985,
+        "unit": "GB"
+      },
+      "EUW3-TimedStorage-ByteHrs": {
+        "description": "$0.0315 per GB-mo of log storage - EU (Paris)",
+        "publication_date": "2026-12-17T17:17:58Z",
+        "rate": 0.0315,
+        "unit": "GB-Mo"
+      }
+    },
+    "AmazonEC2": {
+      "EUW3-BoxUsage:c6i.2xlarge": {
+        "description": "c6i.2xlarge Linux On-Demand, EU (Paris)",
+        "memory_gib": 16.0,
+        "publication_date": "2026-12-24T17:23:08Z",
+        "rate": 0.404,
+        "unit": "Hrs",
+        "vcpu": 8
+      },
+      "EUW3-BoxUsage:c6i.xlarge": {
+        "description": "c6i.xlarge Linux On-Demand, EU (Paris)",
+        "memory_gib": 8.0,
+        "publication_date": "2026-12-24T17:23:08Z",
+        "rate": 0.202,
+        "unit": "Hrs",
+        "vcpu": 4
+      },
+      "EUW3-BoxUsage:g4dn.xlarge": {
+        "description": "g4dn.xlarge Linux On-Demand, EU (Paris)",
+        "memory_gib": 16.0,
+        "publication_date": "2026-12-24T17:23:08Z",
+        "rate": 0.615,
+        "unit": "Hrs",
+        "vcpu": 4
+      },
+      "EUW3-BoxUsage:m6i.2xlarge": {
+        "description": "m6i.2xlarge Linux On-Demand, EU (Paris)",
+        "memory_gib": 32.0,
+        "publication_date": "2026-12-24T17:23:08Z",
+        "rate": 0.448,
+        "unit": "Hrs",
+        "vcpu": 8
+      },
+      "EUW3-BoxUsage:m6i.large": {
+        "description": "m6i.large Linux On-Demand, EU (Paris)",
+        "memory_gib": 8.0,
+        "publication_date": "2026-12-24T17:23:08Z",
+        "rate": 0.112,
+        "unit": "Hrs",
+        "vcpu": 2
+      },
+      "EUW3-BoxUsage:m6i.xlarge": {
+        "description": "m6i.xlarge Linux On-Demand, EU (Paris)",
+        "memory_gib": 16.0,
+        "publication_date": "2026-12-24T17:23:08Z",
+        "rate": 0.224,
+        "unit": "Hrs",
+        "vcpu": 4
+      },
+      "EUW3-BoxUsage:t3.large": {
+        "description": "t3.large Linux On-Demand, EU (Paris)",
+        "memory_gib": 8.0,
+        "publication_date": "2026-12-24T17:23:08Z",
+        "rate": 0.0944,
+        "unit": "Hrs",
+        "vcpu": 2
+      },
+      "EUW3-BoxUsage:t3.medium": {
+        "description": "t3.medium Linux On-Demand, EU (Paris)",
+        "memory_gib": 4.0,
+        "publication_date": "2026-12-24T17:23:08Z",
+        "rate": 0.0472,
+        "unit": "Hrs",
+        "vcpu": 2
+      }
+    },
+    "AmazonEKS": {
+      "EUW3-AmazonEKS-Hours:perCluster": {
+        "description": "Amazon EKS cluster usage in EU (Paris)",
+        "publication_date": "2026-12-15T23:10:41Z",
+        "rate": 0.1,
+        "unit": "Hours"
+      }
+    },
+    "AmazonKinesis": {
+      "EUW3-PutRequestPayloadUnits": {
+        "description": "$0.0173 per 1 million payload units",
+        "publication_date": "2026-12-10T17:55:17Z",
+        "rate": 1.73e-08,
+        "unit": "PutRequest"
+      },
+      "EUW3-Storage-ShardHour": {
+        "description": "$0.0179 per provisioned shard-hour",
+        "publication_date": "2026-12-10T17:55:17Z",
+        "rate": 0.0179,
+        "unit": "ShardHour"
+      }
+    },
+    "AmazonS3": {
+      "EUW3-Requests-Tier1": {
+        "description": "$0.0053 per 1,000 PUT, COPY, POST, or LIST requests",
+        "publication_date": "2026-12-14T23:07:27Z",
+        "rate": 5.3e-06,
+        "unit": "Requests"
+      },
+      "EUW3-TimedStorage-ByteHrs": {
+        "description": "$0.024 per GB - first 50 TB / month of storage used",
+        "publication_date": "2026-12-14T23:07:27Z",
+        "rate": 0.024,
+        "unit": "GB-Mo"
+      },
+      "EUW3-TimedStorage-GIR-ByteHrs": {
+        "description": "$0.005 per GB-Month of storage used in Glacier Instant Retrieval",
+        "publication_date": "2026-12-14T23:07:27Z",
+        "rate": 0.005,
+        "unit": "GB-Mo"
+      },
+      "EUW3-TimedStorage-SIA-ByteHrs": {
+        "description": "$0.0131 per GB-Month of storage used in Standard-Infrequent Access",
+        "publication_date": "2026-12-14T23:07:27Z",
+        "rate": 0.0131,
+        "unit": "GB-Mo"
+      }
+    },
+    "AmazonVPC": {
+      "EUW3-PublicIPv4:IdleAddress": {
+        "description": "$0.005 per Idle public IPv4 address per hour",
+        "publication_date": "2026-12-14T17:14:13Z",
+        "rate": 0.005,
+        "unit": "Hrs"
+      },
+      "EUW3-PublicIPv4:InUseAddress": {
+        "description": "$0.005 per In-use public IPv4 address per hour",
+        "publication_date": "2026-12-14T17:14:13Z",
+        "rate": 0.005,
+        "unit": "Hrs"
+      }
+    }
+  },
+  "region": "eu-west-3",
+  "savings_plan": {
+    "EUW3-BoxUsage:c6i.2xlarge": {
+      "plan": "Compute Savings Plans, 1 year, No Upfront",
+      "publication_date": "2026-12-24T18:34:03Z",
+      "rate": 0.30786
+    },
+    "EUW3-BoxUsage:c6i.xlarge": {
+      "plan": "Compute Savings Plans, 1 year, No Upfront",
+      "publication_date": "2026-12-24T18:34:03Z",
+      "rate": 0.15393
+    },
+    "EUW3-BoxUsage:g4dn.xlarge": {
+      "plan": "Compute Savings Plans, 1 year, No Upfront",
+      "publication_date": "2026-12-24T18:34:03Z",
+      "rate": 0.446
+    },
+    "EUW3-BoxUsage:m6i.2xlarge": {
+      "plan": "Compute Savings Plans, 1 year, No Upfront",
+      "publication_date": "2026-12-24T18:34:03Z",
+      "rate": 0.33976
+    },
+    "EUW3-BoxUsage:m6i.large": {
+      "plan": "Compute Savings Plans, 1 year, No Upfront",
+      "publication_date": "2026-12-24T18:34:03Z",
+      "rate": 0.08494
+    },
+    "EUW3-BoxUsage:m6i.xlarge": {
+      "plan": "Compute Savings Plans, 1 year, No Upfront",
+      "publication_date": "2026-12-24T18:34:03Z",
+      "rate": 0.16988
+    },
+    "EUW3-BoxUsage:t3.large": {
+      "plan": "Compute Savings Plans, 1 year, No Upfront",
+      "publication_date": "2026-12-24T18:34:03Z",
+      "rate": 0.0767
+    },
+    "EUW3-BoxUsage:t3.medium": {
+      "plan": "Compute Savings Plans, 1 year, No Upfront",
+      "publication_date": "2026-12-24T18:34:03Z",
+      "rate": 0.0383
+    }
+  }
+}

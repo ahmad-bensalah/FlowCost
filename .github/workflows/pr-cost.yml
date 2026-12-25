@@ -1,0 +1,72 @@
+# Cost control on infrastructure PRs: price the change, project it over 12 months of forecast
+# site growth, comment on the PR, and fail above the limit unless the PR has the cost-approved label.
+name: pr-cost
+
+on:
+  pull_request:
+    paths: ["infra/**"]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-cost-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AWS_ACCESS_KEY_ID: offline-plan
+      AWS_SECRET_ACCESS_KEY: offline-plan
+      FLOWCOST_COST_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'cost-approved') && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: head
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.18"
+          enable-cache: true
+          cache-dependency-glob: head/uv.lock
+      - name: offline plans of base and head
+        run: |
+          for side in base head; do
+            (cd $side/infra && tofu init -backend=false -input=false >/dev/null \
+              && tofu plan -input=false -lock=false -var-file=examples/offline.tfvars -out=plan.out >/dev/null \
+              && tofu show -json plan.out > "$GITHUB_WORKSPACE/plan_$side.json")
+          done
+      - name: price and project (reports/growth.json, reports/service_per_site.json of the head)
+        id: price
+        working-directory: head
+        run: |
+          uv sync --frozen
+          set +e
+          uv run flowcost pr-cost ../plan_head.json --base ../plan_base.json --markdown ../comment.md --json ../cost.json
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: job summary
+        run: cat comment.md >> "$GITHUB_STEP_SUMMARY"
+      - name: comment on the PR (same-repo PRs; forks get the job summary only)
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        working-directory: head
+        run: |
+          gh pr comment "$PR" --edit-last --body-file ../comment.md || gh pr comment "$PR" --body-file ../comment.md
+      - name: cost control
+        if: steps.price.outputs.rc != '0'
+        run: |
+          echo "::error::missing required tags, or above the 12-month limit without the cost-approved label"
+          exit 1

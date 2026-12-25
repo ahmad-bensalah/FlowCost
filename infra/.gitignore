@@ -1,0 +1,6 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+plan.out
+plan.json
+plan_*.json

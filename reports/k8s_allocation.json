@@ -1,0 +1,65 @@
+{
+  "cluster": "prod-euw3",
+  "namespaces": [
+    {
+      "namespace": "apt-01",
+      "cost_30d": 4842.41,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "stn-01",
+      "cost_30d": 4106.69,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "apt-05",
+      "cost_30d": 3465.07,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "apt-03",
+      "cost_30d": 2745.38,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "stn-04",
+      "cost_30d": 2625.37,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "stn-02",
+      "cost_30d": 2011.93,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "apt-02",
+      "cost_30d": 1642.77,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "stn-06",
+      "cost_30d": 1411.25,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "apt-06",
+      "cost_30d": 1221.93,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "apt-04",
+      "cost_30d": 878.25,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "stn-03",
+      "cost_30d": 858.34,
+      "avg_nodes": 91.1
+    },
+    {
+      "namespace": "stn-05",
+      "cost_30d": 689.77,
+      "avg_nodes": 91.1
+    }
+  ]
+}

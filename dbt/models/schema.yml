@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_line_items
+    description: CUR 2.0 (or FOCUS 1.x) line items with the resource tags pulled out of the map column.
+  - name: stg_usage
+    description: Billable usage line items (no tax, credits or refunds).
+    columns:
+      - name: day
+        tests: [not_null]
+      - name: cost
+        tests: [not_null]
+  - name: stg_drivers
+    description: Business drivers per site and day (people tracked, flights, sensors, holidays, events).
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [site, day]
+  - name: fct_cost_allocated
+    description: Every billable dollar assigned to a site, environment and team, with the allocation method.
+    columns:
+      - name: site
+        tests: [not_null]
+      - name: method
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['tag', 'resource_name', 'eks_split', 'shared_by_sensors']
+  - name: fct_site_daily
+    description: Daily cost per live site next to its drivers.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [site, day]
+  - name: fct_unit_cost_monthly
+    description: Cost per 1,000 people tracked and per sensor, per site and month.
+  - name: fct_k8s_namespace_daily
+    description: EKS namespace cost from split cost allocation data.
+  - name: rpt_tag_coverage
+    description: Monthly share of cost carrying each required tag.
+  - name: rpt_allocation_coverage
+    description: Monthly share of cost per allocation method.
+  - name: rpt_untagged_resources
+    description: Resources missing required tags, by cost over the last 30 days.

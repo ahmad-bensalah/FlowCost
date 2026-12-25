@@ -1,0 +1,22 @@
+{
+  "AWSDataTransfer": {
+    "median_monthly_per_site": 12.34,
+    "site_months": 36
+  },
+  "AmazonCloudWatch": {
+    "median_monthly_per_site": 30.21,
+    "site_months": 36
+  },
+  "AmazonKinesis": {
+    "median_monthly_per_site": 183.78,
+    "site_months": 36
+  },
+  "AmazonS3": {
+    "median_monthly_per_site": 34.3,
+    "site_months": 36
+  },
+  "AmazonVPC": {
+    "median_monthly_per_site": 7.2,
+    "site_months": 36
+  }
+}

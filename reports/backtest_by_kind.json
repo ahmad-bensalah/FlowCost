@@ -1,0 +1,26 @@
+{
+  "autoarima": {
+    "airport": 0.0442,
+    "station": 0.0465
+  },
+  "autoets": {
+    "airport": 0.0291,
+    "station": 0.0417
+  },
+  "lgbm_drivers": {
+    "airport": 0.0312,
+    "station": 0.0317
+  },
+  "lgbm_lags": {
+    "airport": 0.041,
+    "station": 0.0517
+  },
+  "linear_drivers": {
+    "airport": 0.0268,
+    "station": 0.0309
+  },
+  "seasonal_naive": {
+    "airport": 0.0263,
+    "station": 0.056
+  }
+}

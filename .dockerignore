@@ -1,0 +1,10 @@
+.venv
+data
+data-ci
+reports-ci
+.git
+infra/.terraform
+infra/**/.terraform
+**/__pycache__
+.pytest_cache
+.ruff_cache

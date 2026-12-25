@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: lint, tests (moto), pipeline on the CI config
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.18"
+          enable-cache: true
+      - run: uv sync --frozen --all-extras
+      - name: ruff
+        run: uv run ruff check src tests scripts dashboard assets/src && uv run ruff format --check src tests scripts dashboard assets/src
+      - name: README tables match reports/
+        run: uv run python scripts/readme_tables.py --check
+      - name: pytest (builds its own small warehouse with dbt; AWS calls go to moto)
+        run: uv run pytest -q
+      - name: pipeline (generate, ingest, dbt build + tests, backtest, forecast, estimate, detect, savings, report)
+        run: uv run flowcost --config config.ci.toml run
+      - name: results
+        run: cat reports-ci/backtest.json reports-ci/anomalies.json | head -120
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports-ci
+          path: reports-ci/
+
+  tofu:
+    name: tofu fmt, validate, test (mock providers), offline plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: infra
+    env:
+      AWS_ACCESS_KEY_ID: offline-plan
+      AWS_SECRET_ACCESS_KEY: offline-plan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - run: tofu fmt -check -recursive
+      - run: tofu init -backend=false -input=false
+      - run: tofu validate
+      - run: tofu test
+      - name: module tests
+        working-directory: infra/modules/site
+        run: tofu init -backend=false -input=false && tofu test
+      - name: offline plan (no AWS account; nothing is applied)
+        run: tofu plan -input=false -lock=false -var-file=examples/offline.tfvars
+
+  docker:
+    name: docker build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t flowcost:ci .

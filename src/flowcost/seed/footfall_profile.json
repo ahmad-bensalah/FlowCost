@@ -1,0 +1,60 @@
+{
+  "fetched": "2026-12-25",
+  "airport": {
+    "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?format=JSON&geo=FR&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL&freq=M&sinceTimePeriod=2023-01",
+    "license": "Eurostat, reuse authorised with acknowledgement of the source (CC BY 4.0)",
+    "dataset_updated": "2026-12-03T23:00:00+0100",
+    "years_used": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "month_index": [
+      0.7723,
+      0.7733,
+      0.8669,
+      1.0205,
+      1.0985,
+      1.1158,
+      1.2171,
+      1.2457,
+      1.0922,
+      1.0739,
+      0.8176,
+      0.9061
+    ],
+    "yoy_growth": 0.0274
+  },
+  "station": {
+    "source": "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/validations-reseau-ferre-nombre-validations-par-jour-<1er|2eme|3eme|4eme>-trimestre/records?select=jour,sum(nb_vald)%20as%20n&group_by=jour&limit=100",
+    "license": "Ile-de-France Mobilites open data (ODbL)",
+    "first_day": "2025-07-01",
+    "last_day": "2026-06-30",
+    "days": 365,
+    "weekday_index": [
+      1.0712,
+      1.147,
+      1.0992,
+      1.1494,
+      1.1095,
+      0.8381,
+      0.6015
+    ],
+    "month_index": [
+      1.0215,
+      1.0664,
+      1.0501,
+      1.072,
+      1.0298,
+      1.0574,
+      0.8814,
+      0.691,
+      0.9972,
+      1.05,
+      1.081,
+      1.0141
+    ],
+    "holiday_index": 0.5602,
+    "log_noise_sd": 0.0999
+  }
+}
